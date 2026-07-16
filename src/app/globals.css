@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+/* light theme defaults */
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -12,6 +13,7 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* fallback dark colors for system setting */
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
@@ -19,6 +21,7 @@
   }
 }
 
+/* global reset */
 body {
   background: var(--background);
   color: var(--foreground);

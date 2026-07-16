@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Customer {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  createdAt DateTime @default(now())
+  orders    Order[]
+}
+
+model Order {
+  id           String   @id @default(cuid())
+  customerId   String
+  customer     Customer @relation(fields: [customerId], references: [id])
+  productName  String
+  amount       Float
+  isDelivered  Boolean  @default(true)
+  deliveryDate DateTime
+  isDigital    Boolean  @default(false)
+  isClearance  Boolean  @default(false)
+  status       String   @default("COMPLETED")
+  createdAt    DateTime @default(now())
+}
+
+model AgentLog {
+  id        String   @id @default(cuid())
+  sessionId String
+  action    String
+  details   String
+  createdAt DateTime @default(now())
+}
